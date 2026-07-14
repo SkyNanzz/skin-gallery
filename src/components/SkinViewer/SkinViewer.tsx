@@ -27,17 +27,18 @@ interface SkinViewerProps {
 export default function SkinViewer({ skin }: SkinViewerProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const viewerRef = useRef<SkinViewer3D | null>(null)
+  const hasSkin = skin.skin && skin.skin.trim() !== ''
 
   useEffect(() => {
     const canvas = canvasRef.current
     if (!canvas) return
 
-    // Inisialisasi SkinViewer3D
+    // Inisialisasi SkinViewer3D — selalu buat viewer meskipun skin kosong
     const viewer = new SkinViewer3D({
       canvas,
       width: 300,
       height: 400,
-      skin: skin.skin,
+      skin: hasSkin ? skin.skin : undefined,
     })
 
     // Konfigurasi camera & controls
@@ -83,10 +84,14 @@ export default function SkinViewer({ skin }: SkinViewerProps) {
   // Update skin ketika prop berubah
   useEffect(() => {
     const viewer = viewerRef.current
-    if (viewer && skin.skin) {
+    if (!viewer) return
+
+    if (hasSkin) {
       viewer.loadSkin(skin.skin)
     }
-  }, [skin])
+    // Jika skin kosong, biarkan viewer menampilkan model tanpa texture
+    // (skinview3d akan render model putih/default)
+  }, [skin, hasSkin])
 
   return (
     <div className="skin-viewer-container">
@@ -95,9 +100,12 @@ export default function SkinViewer({ skin }: SkinViewerProps) {
         className="skin-viewer-canvas"
         aria-label={`3D preview of ${skin.name} skin`}
       />
-      {/* Label skin name di atas viewer */}
+      {/* Label skin name + status */}
       <div className="skin-viewer-label">
         <span className="skin-viewer-name">{skin.name}</span>
+        {!hasSkin && (
+          <span className="skin-viewer-status">Belum ada skin</span>
+        )}
         <span className="skin-viewer-hint">Click to interact • Scroll to zoom</span>
       </div>
     </div>
