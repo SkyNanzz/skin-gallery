@@ -1,0 +1,100 @@
+/* ============================================
+   SkinCard Styles
+   ============================================ */
+
+.skin-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 10px 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  outline: none;
+  width: 100%;
+  font-family: inherit;
+  color: inherit;
+}
+
+/* Hover state */
+.skin-card:hover {
+  background: rgba(85, 255, 85, 0.06);
+  border-color: rgba(85, 255, 85, 0.2);
+  transform: translateY(-4px) scale(1.02);
+  box-shadow:
+    0 8px 24px rgba(0, 0, 0, 0.3),
+    0 0 30px rgba(85, 255, 85, 0.04);
+}
+
+/* Selected state */
+.skin-card--selected {
+  background: rgba(85, 255, 85, 0.1);
+  border-color: rgba(85, 255, 85, 0.5);
+  transform: translateY(-2px);
+  box-shadow:
+    0 4px 16px rgba(0, 0, 0, 0.3),
+    0 0 20px rgba(85, 255, 85, 0.08);
+}
+
+.skin-card--selected:hover {
+  transform: translateY(-4px) scale(1.02);
+}
+
+/* Focus state for accessibility */
+.skin-card:focus-visible {
+  border-color: #55ff55;
+  box-shadow: 0 0 0 2px rgba(85, 255, 85, 0.3);
+}
+
+/* Active state */
+.skin-card:active {
+  transform: translateY(-1px) scale(0.98);
+}
+
+/* Image wrapper */
+.skin-card-image-wrapper {
+  width: 64px;
+  height: 64px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: rgba(0, 0, 0, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.25s ease;
+  image-rendering: pixelated;
+  image-rendering: -moz-crisp-edges;
+  image-rendering: crisp-edges;
+}
+
+.skin-card:hover .skin-card-image-wrapper {
+  transform: scale(1.1);
+}
+
+.skin-card-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Skin name */
+.skin-card-name {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: #ccc;
+  text-align: center;
+  line-height: 1.2;
+  transition: color 0.2s ease;
+}
+
+.skin-card:hover .skin-card-name {
+  color: #55ff55;
+}
+
+.skin-card--selected .skin-card-name {
+  color: #55ff55;
+  font-weight: 600;
+}

@@ -1,0 +1,58 @@
+/* ============================================
+   Hero Styles
+   ============================================ */
+
+.hero {
+  position: relative;
+  padding: 120px 24px 60px;
+  text-align: center;
+  overflow: hidden;
+}
+
+.hero-content {
+  position: relative;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.hero-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(
+    circle,
+    rgba(85, 255, 85, 0.08) 0%,
+    rgba(85, 255, 85, 0.03) 40%,
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+.hero-title {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  margin-bottom: 16px;
+  position: relative;
+}
+
+.hero-title-accent {
+  background: linear-gradient(135deg, #55ff55 0%, #3cc43c 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-description {
+  font-size: clamp(0.95rem, 1.5vw, 1.15rem);
+  color: #888;
+  line-height: 1.6;
+  max-width: 480px;
+  margin: 0 auto;
+  position: relative;
+}
